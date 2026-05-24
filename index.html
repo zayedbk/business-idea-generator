@@ -1,3 +1,4 @@
+cat > /mnt/user-data/outputs/index.html << 'ENDOFFILE'
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -6,7 +7,6 @@
   <title>مولّد أفكار الأعمال بالذكاء الاصطناعي</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
     body {
       min-height: 100vh;
       background: #0a0a12;
@@ -16,7 +16,6 @@
       padding: 24px 16px 60px;
       overflow-x: hidden;
     }
-
     .blob1 {
       position: fixed; top: -150px; right: -150px;
       width: 400px; height: 400px; border-radius: 50%;
@@ -29,10 +28,7 @@
       background: radial-gradient(circle, #8b5cf633, transparent 70%);
       pointer-events: none; z-index: 0;
     }
-
     .container { max-width: 700px; margin: 0 auto; position: relative; z-index: 1; }
-
-    /* Header */
     .header { text-align: center; margin-bottom: 32px; }
     .badge {
       display: inline-block; padding: 6px 16px; border-radius: 999px;
@@ -46,89 +42,63 @@
       background-clip: text;
     }
     .subtitle { color: #8888aa; font-size: 15px; }
-
-    /* Card */
     .card {
       background: #13131f; border: 1px solid #2d2d3a;
       border-radius: 20px; padding: 24px; margin-bottom: 28px;
     }
-
     .section { margin-bottom: 22px; }
     .label { display: block; margin-bottom: 10px; font-size: 15px; font-weight: 600; color: #c8c8e0; }
-
     .chips { display: flex; flex-wrap: wrap; gap: 8px; }
     .chip {
       padding: 8px 14px; border-radius: 999px; border: 1px solid #2d2d3a;
       background: #1a1a28; color: #9999bb; cursor: pointer; font-size: 13px;
       transition: all 0.2s; font-family: inherit;
     }
-    .chip:hover { border-color: #6366f166; color: #c8c8e0; }
     .chip.active { background: #6366f122; border-color: #6366f1; color: #a5b4fc; }
-
     input {
       width: 100%; padding: 12px 16px; border-radius: 12px;
       border: 1px solid #2d2d3a; background: #1a1a28;
       color: #e8e8f0; font-size: 15px; outline: none;
-      transition: border-color 0.2s; font-family: inherit;
+      font-family: inherit;
     }
     input:focus { border-color: #6366f1; }
     input::placeholder { color: #55556a; }
-
     .error { color: #f87171; font-size: 14px; margin-bottom: 14px; text-align: center; }
-
     .btn {
       width: 100%; padding: 14px; border-radius: 12px; border: none;
       background: linear-gradient(135deg, #6366f1, #8b5cf6);
       color: #fff; font-size: 16px; font-weight: 700; cursor: pointer;
-      font-family: inherit; transition: opacity 0.2s;
+      font-family: inherit;
     }
     .btn:disabled { opacity: 0.6; cursor: not-allowed; }
-    .btn:hover:not(:disabled) { opacity: 0.9; }
-
-    /* Loading */
     .loading { text-align: center; padding: 30px; color: #8888aa; font-size: 16px; }
-    .spinner { display: inline-block; animation: spin 1s linear infinite; }
     @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-
-    /* Ideas */
+    .spinner { display: inline-block; animation: spin 1s linear infinite; }
     .ideas-title { font-size: 20px; font-weight: 700; margin-bottom: 18px; color: #e8e8f0; }
-
     .idea-card {
       background: #13131f; border: 1px solid #2d2d3a;
       border-radius: 20px; padding: 22px; margin-bottom: 18px;
       animation: fadeIn 0.4s ease;
     }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-
     .idea-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
-
     .diff-badge {
       display: inline-block; padding: 3px 10px; border-radius: 999px;
       font-size: 11px; font-weight: 600; margin-bottom: 6px;
     }
-
     .idea-title { font-size: 18px; font-weight: 700; color: #fff; }
-
-    .save-btn {
-      background: none; border: none; color: #f59e0b;
-      font-size: 22px; cursor: pointer; padding: 0; line-height: 1;
-    }
-
+    .save-btn { background: none; border: none; color: #f59e0b; font-size: 22px; cursor: pointer; padding: 0; }
     .idea-desc { color: #9999bb; line-height: 1.7; margin-bottom: 10px; font-size: 14px; }
     .meta { font-size: 12px; color: #6666aa; margin-bottom: 14px; }
-
     .revenue-box {
       background: #1a1a28; border-radius: 12px; padding: 12px;
       margin-bottom: 14px; border-right: 3px solid #22c55e;
     }
     .revenue-label { font-size: 12px; color: #22c55e; font-weight: 600; display: block; margin-bottom: 4px; }
     .revenue-text { color: #c8c8e0; font-size: 13px; line-height: 1.6; }
-
     .steps-label { font-size: 13px; font-weight: 600; color: #c8c8e0; margin-bottom: 8px; }
     .steps-list { padding-right: 18px; }
     .steps-list li { color: #9999bb; font-size: 13px; line-height: 1.9; }
-
-    /* Saved */
     .saved-section {
       background: #13131f; border: 1px solid #f59e0b33;
       border-radius: 16px; padding: 18px; margin-bottom: 24px;
@@ -140,53 +110,19 @@
       background: #f59e0b22; color: #f59e0b; font-size: 12px;
       border: 1px solid #f59e0b44;
     }
-
-    /* Money guide */
-    .money-card {
-      background: linear-gradient(135deg, #13131f, #1a1228);
-      border: 1px solid #6366f133; border-radius: 20px; padding: 24px; margin-bottom: 24px;
-    }
-    .money-title { font-size: 18px; font-weight: 700; margin-bottom: 18px; color: #e8e8f0; }
-    .money-item { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 16px; }
-    .money-icon { font-size: 22px; flex-shrink: 0; }
-    .money-item-title { font-weight: 700; color: #c8c8e0; margin-bottom: 3px; font-size: 14px; }
-    .money-item-desc { color: #7777aa; font-size: 12px; line-height: 1.6; }
-
     .footer { text-align: center; color: #55556a; font-size: 13px; margin-top: 20px; }
-
-    /* GitHub Steps */
-    .github-card {
-      background: #13131f; border: 1px solid #2d2d3a;
-      border-radius: 20px; padding: 24px; margin-bottom: 24px;
-    }
-    .github-title { font-size: 18px; font-weight: 700; margin-bottom: 16px; color: #e8e8f0; }
-    .step-row { display: flex; gap: 12px; margin-bottom: 14px; align-items: flex-start; }
-    .step-num {
-      width: 28px; height: 28px; border-radius: 50%;
-      background: linear-gradient(135deg, #6366f1, #8b5cf6);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 13px; font-weight: 700; flex-shrink: 0; color: #fff;
-    }
-    .step-text { color: #9999bb; font-size: 13px; line-height: 1.7; padding-top: 4px; }
-    .step-text a { color: #a5b4fc; }
-    .step-text strong { color: #c8c8e0; }
   </style>
 </head>
 <body>
-
 <div class="blob1"></div>
 <div class="blob2"></div>
-
 <div class="container">
-
-  <!-- Header -->
   <div class="header">
     <div class="badge">✦ مدعوم بالذكاء الاصطناعي</div>
     <h1 class="title">مولّد أفكار الأعمال</h1>
     <p class="subtitle">أدخل تفاصيلك واحصل على أفكار مشاريع مخصصة لك في ثوانٍ</p>
   </div>
 
-  <!-- Form -->
   <div class="card">
     <div class="section">
       <label class="label">📂 التصنيف</label>
@@ -199,7 +135,6 @@
         <button class="chip" data-val="خدمات">🔧 خدمات</button>
       </div>
     </div>
-
     <div class="section">
       <label class="label">💰 الميزانية</label>
       <div class="chips" id="budgets">
@@ -209,97 +144,32 @@
         <button class="chip" data-val="أكثر من 50000 ريال">أكثر من 50,000 ريال</button>
       </div>
     </div>
-
     <div class="section">
       <label class="label">🎯 مهاراتك (اختياري)</label>
       <input id="skills" type="text" placeholder="مثال: برمجة، تصميم، تسويق..." />
     </div>
-
     <div id="error" class="error" style="display:none"></div>
     <button class="btn" id="generateBtn" onclick="generate()">✦ ولّد أفكاري</button>
   </div>
 
-  <!-- Results -->
   <div id="results"></div>
 
-  <!-- Saved -->
   <div id="savedSection" style="display:none" class="saved-section">
     <div class="saved-title">★ أفكارك المحفوظة (<span id="savedCount">0</span>)</div>
     <div class="saved-chips" id="savedChips"></div>
-  </div>
-
-  <!-- Money Guide -->
-  <div class="money-card">
-    <div class="money-title">💰 كيف تجني المال من الموقع؟</div>
-    <div class="money-item">
-      <div class="money-icon">🔒</div>
-      <div>
-        <div class="money-item-title">Freemium</div>
-        <div class="money-item-desc">3 أفكار مجاناً، ثم اشتراك شهري لأفكار غير محدودة</div>
-      </div>
-    </div>
-    <div class="money-item">
-      <div class="money-icon">📧</div>
-      <div>
-        <div class="money-item-title">Email List</div>
-        <div class="money-item-desc">اجمع إيميلات وبع كورسات أو استشارات لاحقاً</div>
-      </div>
-    </div>
-    <div class="money-item">
-      <div class="money-icon">🎯</div>
-      <div>
-        <div class="money-item-title">إعلانات Google AdSense</div>
-        <div class="money-item-desc">ضعها بعد وصول 1000 زيارة يومية</div>
-      </div>
-    </div>
-    <div class="money-item">
-      <div class="money-icon">🤝</div>
-      <div>
-        <div class="money-item-title">Affiliate Marketing</div>
-        <div class="money-item-desc">روّج Shopify أو Namecheap واكسب عمولة لكل مشترك</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- GitHub Steps -->
-  <div class="github-card">
-    <div class="github-title">🚀 كيف تنشره من هاتفك على GitHub؟</div>
-    <div class="step-row">
-      <div class="step-num">1</div>
-      <div class="step-text">افتح <a href="https://github.com" target="_blank">github.com</a> وسجّل دخول أو أنشئ حساب</div>
-    </div>
-    <div class="step-row">
-      <div class="step-num">2</div>
-      <div class="step-text">اضغط <strong>New repository</strong> وسمّه <strong>index</strong></div>
-    </div>
-    <div class="step-row">
-      <div class="step-num">3</div>
-      <div class="step-text">افتح الـ repository ← اضغط <strong>Add file</strong> ← <strong>Create new file</strong></div>
-    </div>
-    <div class="step-row">
-      <div class="step-num">4</div>
-      <div class="step-text">سمّ الملف <strong>index.html</strong> ثم الصق كود الموقع كاملاً</div>
-    </div>
-    <div class="step-row">
-      <div class="step-num">5</div>
-      <div class="step-text">اضغط <strong>Commit changes</strong> ← ثم روح <strong>Settings</strong> ← <strong>Pages</strong> ← اختر <strong>main branch</strong> واضغط Save</div>
-    </div>
-    <div class="step-row">
-      <div class="step-num">6</div>
-      <div class="step-text">بعد دقيقتين موقعك حي على الرابط: <strong>اسمك.github.io/index</strong> 🎉</div>
-    </div>
   </div>
 
   <div class="footer">مجاني 100% على GitHub Pages 🚀</div>
 </div>
 
 <script>
-  // ---- State ----
+  const API_KEY = "AIzaSyBmbcETrxv8naZ9eWqk9cWFvtEmU5ZXv4A";
+  const API_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=" + API_KEY;
+
   let selectedCategory = "";
   let selectedBudget = "";
   let savedIdeas = [];
 
-  // ---- Chip selection ----
   document.querySelectorAll("#categories .chip").forEach(btn => {
     btn.addEventListener("click", () => {
       document.querySelectorAll("#categories .chip").forEach(b => b.classList.remove("active"));
@@ -316,7 +186,6 @@
     });
   });
 
-  // ---- Generate ----
   async function generate() {
     const errorEl = document.getElementById("error");
     const btn = document.getElementById("generateBtn");
@@ -330,7 +199,6 @@
     errorEl.style.display = "none";
 
     const skills = document.getElementById("skills").value;
-
     btn.disabled = true;
     btn.textContent = "⟳ جاري التوليد...";
     results.innerHTML = '<div class="loading"><span class="spinner">⟳</span> الذكاء الاصطناعي يفكر لك...</div>';
@@ -344,18 +212,15 @@ ${skills ? "مهارات المستخدم: " + skills : ""}
 {"ideas":[{"title":"اسم الفكرة","description":"وصف 2-3 جمل","steps":["خطوة 1","خطوة 2","خطوة 3"],"revenue":"كيف تجني المال","difficulty":"سهل أو متوسط أو صعب","time":"الوقت المتوقع"}]}`;
 
     try {
-      const res = await fetch("https://api.anthropic.com/v1/messages", {
+      const res = await fetch(API_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          model: "claude-sonnet-4-20250514",
-          max_tokens: 1000,
-          messages: [{ role: "user", content: prompt }]
+          contents: [{ parts: [{ text: prompt }] }]
         })
       });
-
       const data = await res.json();
-      const text = (data.content || []).map(b => b.text || "").join("");
+      const text = data.candidates?.[0]?.content?.parts?.[0]?.text || "";
       const clean = text.replace(/```json|```/g, "").trim();
       const parsed = JSON.parse(clean);
       renderIdeas(parsed.ideas || []);
@@ -367,11 +232,9 @@ ${skills ? "مهارات المستخدم: " + skills : ""}
     }
   }
 
-  // ---- Render Ideas ----
   function renderIdeas(ideas) {
     const results = document.getElementById("results");
     if (!ideas.length) { results.innerHTML = ""; return; }
-
     let html = '<div class="ideas-title">💡 أفكارك المخصصة</div>';
     ideas.forEach((idea, i) => {
       const color = idea.difficulty === "سهل" ? "#22c55e" : idea.difficulty === "متوسط" ? "#f59e0b" : "#ef4444";
@@ -397,12 +260,10 @@ ${skills ? "مهارات المستخدم: " + skills : ""}
           </ol>
         </div>`;
     });
-
     results.innerHTML = html;
     window._currentIdeas = ideas;
   }
 
-  // ---- Save ----
   function toggleSave(i) {
     const idea = window._currentIdeas?.[i];
     if (!idea) return;
@@ -429,3 +290,5 @@ ${skills ? "مهارات المستخدم: " + skills : ""}
 </script>
 </body>
 </html>
+ENDOFFILE
+echo "Done"
